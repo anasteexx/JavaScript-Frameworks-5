@@ -1,0 +1,140 @@
+<div class="page-container">
+
+  <section class="hero">
+
+    <div class="hero-content">
+
+      <span class="eyebrow">
+        THE ART OF SELF-CARE
+      </span>
+
+      <h1>
+        Краса починається
+        <em>з тебе.</em>
+      </h1>
+
+      <p>
+        Відкрий світ косметики та догляду LUMÉ.
+        Засоби для твоїх щоденних ритуалів,
+        натхненні природною красою.
+      </p>
+
+      <a routerLink="/products" class="btn btn-primary">
+        Переглянути каталог
+        <span>↗</span>
+      </a>
+
+      <div class="hero-caption">
+        BEAUTY · BALANCE · CONFIDENCE
+      </div>
+
+    </div>
+
+    <div class="hero-visual">
+
+      <div class="visual-circle circle-one"></div>
+      <div class="visual-circle circle-two"></div>
+
+      <div class="visual-content">
+        <span>THE DAILY COLLECTION</span>
+        <strong>LUMÉ.</strong>
+        <p>Everyday beauty essentials</p>
+      </div>
+
+      <span class="visual-caption">
+        EST. 2026 — BEAUTY & CARE
+      </span>
+
+    </div>
+
+  </section>
+
+  <section class="benefits">
+
+    <div>
+      <span>01 /</span>
+      <strong>Продуманий догляд</strong>
+      <p>Засоби для щоденних ритуалів.</p>
+    </div>
+
+    <div>
+      <span>02 /</span>
+      <strong>Твоя індивідуальність</strong>
+      <p>Косметика для різних потреб.</p>
+    </div>
+
+    <div>
+      <span>03 /</span>
+      <strong>Увага до деталей</strong>
+      <p>Краса у кожному маленькому моменті.</p>
+    </div>
+
+  </section>
+
+  <section class="categories-section">
+
+    <div class="section-heading">
+      <span class="eyebrow">EXPLORE THE COLLECTION</span>
+      <h2 class="section-title">Знайди своє</h2>
+      <p>Чотири напрямки догляду для твоєї щоденної рутини.</p>
+    </div>
+
+    <div class="categories-grid">
+
+      @for (category of categories; track category.number) {
+
+        <a
+          class="category-card"
+          routerLink="/products"
+          [queryParams]="{ category: category.name }">
+
+          <div class="category-top">
+            <span>{{ category.number }}</span>
+            <span>↗</span>
+          </div>
+
+          <div class="category-icon">
+            {{ category.icon }}
+          </div>
+
+          <h3>{{ category.name }}</h3>
+
+          <p>{{ category.description }}</p>
+
+          <span class="category-link">
+            Переглянути колекцію →
+          </span>
+
+        </a>
+
+      }
+
+    </div>
+
+  </section>
+
+  <section class="about-section">
+
+    <div>
+      <span class="eyebrow">OUR PHILOSOPHY</span>
+
+      <h2 class="section-title">
+        Догляд — це любов до себе.
+      </h2>
+    </div>
+
+    <div>
+      <p>
+        LUMÉ — це простір, де косметика стає частиною
+        приємних щоденних ритуалів. Ми поєднуємо
+        естетику, простоту та турботу про себе.
+      </p>
+
+      <a routerLink="/products" class="btn btn-outline">
+        Відкрити колекцію →
+      </a>
+    </div>
+
+  </section>
+
+</div>

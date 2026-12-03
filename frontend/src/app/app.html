@@ -1,0 +1,202 @@
+<div class="announcement">
+  BEAUTY BEGINS WITH YOU
+</div>
+
+<header class="header">
+  <div class="header-container">
+
+    <a routerLink="/" class="logo">
+      LUMÉ<span>.</span>
+      <small>BEAUTY & CARE</small>
+    </a>
+
+    <nav class="navigation">
+
+      <a
+        routerLink="/"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }">
+        Головна
+      </a>
+
+      <a
+        routerLink="/products"
+        routerLinkActive="active">
+        Каталог
+      </a>
+
+    </nav>
+
+    <div class="header-actions">
+
+      @if (productsService.isAuthenticated()) {
+
+        <a routerLink="/products/new" class="header-button">
+          <span>+</span>
+          Додати товар
+        </a>
+
+        <button
+          type="button"
+          class="auth-button"
+          (click)="logout()">
+          Вийти
+        </button>
+
+      } @else {
+
+        <button
+          type="button"
+          class="header-button"
+          (click)="toggleLogin()">
+          Вхід адміністратора
+        </button>
+
+      }
+
+    </div>
+
+  </div>
+</header>
+
+@if (showLogin()) {
+
+  <section class="auth-overlay">
+
+    <div class="auth-card">
+
+      <button
+        type="button"
+        class="auth-close"
+        aria-label="Закрити"
+        (click)="toggleLogin()">
+        ×
+      </button>
+
+      <span class="auth-eyebrow">
+        LUMÉ MANAGEMENT
+      </span>
+
+      <h2>Вхід до системи</h2>
+
+      <p>
+        Авторизуйтеся для керування каталогом товарів.
+      </p>
+
+      <form
+        (submit)="login(
+          $event,
+          username.value,
+          password.value
+        )">
+
+        <label for="username">Ім'я користувача</label>
+
+        <input
+          id="username"
+          #username
+          type="text"
+          placeholder="Введіть логін"
+          autocomplete="username"
+          required>
+
+        <label for="password">Пароль</label>
+
+        <input
+          id="password"
+          #password
+          type="password"
+          placeholder="Введіть пароль"
+          autocomplete="current-password"
+          required>
+
+        @if (loginError()) {
+          <div class="auth-error">
+            {{ loginError() }}
+          </div>
+        }
+
+        <button
+          type="submit"
+          class="auth-submit"
+          [disabled]="loading()">
+
+          {{ loading() ? 'Вхід...' : 'Увійти' }}
+
+        </button>
+
+      </form>
+
+    </div>
+
+  </section>
+
+}
+
+<main class="main-content">
+  <router-outlet></router-outlet>
+</main>
+
+<footer class="footer">
+
+  <div class="footer-container">
+
+    <div class="footer-brand">
+      <a routerLink="/" class="logo">
+        LUMÉ<span>.</span>
+      </a>
+
+      <p>
+        Краса у простих щоденних ритуалах.
+        Догляд, який надихає.
+      </p>
+    </div>
+
+    <div class="footer-column">
+      <h3>Навігація</h3>
+      <a routerLink="/">Головна</a>
+      <a routerLink="/products">Каталог товарів</a>
+    </div>
+
+    <div class="footer-column">
+      <h3>Колекції</h3>
+      <span>Догляд за обличчям</span>
+      <span>Декоративна косметика</span>
+      <span>Догляд за тілом</span>
+      <span>Догляд за волоссям</span>
+    </div>
+
+    <div class="footer-column">
+      <h3>Керування каталогом</h3>
+
+      <a routerLink="/products">
+        Переглянути товари
+      </a>
+
+      @if (productsService.isAuthenticated()) {
+
+        <a routerLink="/products/new">
+          Додати товар
+        </a>
+
+      } @else {
+
+        <button
+          type="button"
+          class="footer-auth"
+          (click)="toggleLogin()">
+          Вхід адміністратора
+        </button>
+
+      }
+
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <span>© 2026 LUMÉ Beauty & Care</span>
+    <span>Made with attention to detail.</span>
+  </div>
+
+</footer>

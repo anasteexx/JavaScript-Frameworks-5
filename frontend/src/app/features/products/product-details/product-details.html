@@ -1,0 +1,248 @@
+<div class="page-container">
+
+  <nav class="breadcrumb" aria-label="Навігаційний шлях">
+    <a routerLink="/">Головна</a>
+    <span>/</span>
+    <a routerLink="/products">Каталог</a>
+    <span>/</span>
+    <span>
+      {{ product()?.name || 'Деталі товару' }}
+    </span>
+  </nav>
+
+  @if (loading()) {
+
+    <div class="state-box" role="status">
+      <div class="spinner"></div>
+      <h2>Завантаження товару</h2>
+      <p>Отримуємо інформацію з каталогу.</p>
+    </div>
+
+  } @else if (error()) {
+
+    <div class="state-box" role="alert">
+      <div class="state-icon">!</div>
+      <h2>Щось пішло не так</h2>
+      <p>{{ error() }}</p>
+
+      <a routerLink="/products" class="btn btn-primary">
+        Повернутися до каталогу
+      </a>
+    </div>
+
+  } @else if (product(); as item) {
+
+    <section class="product-section">
+
+      <div class="product-gallery">
+
+        <div class="main-image">
+
+          <div class="image-placeholder">
+            <span>THE BEAUTY COLLECTION</span>
+            <strong>LUMÉ.</strong>
+            <small>BEAUTY & CARE</small>
+          </div>
+
+          @if (item.image && !imageFailed()) {
+            <img
+              [src]="item.image"
+              [alt]="item.name"
+              (error)="handleImageError()">
+          }
+
+          <span class="collection-label">
+            LUMÉ / COLLECTION 2026
+          </span>
+
+        </div>
+
+        <div class="gallery-caption">
+          <span>BEAUTY BEGINS WITH YOU</span>
+          <span>REF. {{ item.id }}</span>
+        </div>
+
+      </div>
+
+      <div class="product-info">
+
+        <span class="eyebrow">
+          {{ item.category }}
+        </span>
+
+        <h1>{{ item.name }}</h1>
+
+        <div class="status-row">
+
+          <span
+            class="stock-badge"
+            [class]="stockClass()">
+
+            <span class="status-dot"></span>
+            {{ stockStatus() }}
+
+          </span>
+
+          <span class="volume">
+            {{ item.volume }}
+          </span>
+
+        </div>
+
+        <div class="price">
+          {{ item.price | number:'1.0-2' }} грн
+        </div>
+
+        <p class="description">
+          {{ item.description }}
+        </p>
+
+        <div class="information">
+
+          <h2>Характеристики товару</h2>
+
+          <div class="information-row">
+            <span>Назва</span>
+            <strong>{{ item.name }}</strong>
+          </div>
+
+          <div class="information-row">
+            <span>Категорія</span>
+            <strong>{{ item.category }}</strong>
+          </div>
+
+          <div class="information-row">
+            <span>Об’єм / вага</span>
+            <strong>{{ item.volume }}</strong>
+          </div>
+
+          <div class="information-row">
+            <span>Залишок на складі</span>
+            <strong>{{ item.stock }} шт.</strong>
+          </div>
+
+          <div class="information-row">
+            <span>Артикул</span>
+            <strong>{{ item.id }}</strong>
+          </div>
+
+        </div>
+
+        @if (auth.isAuthenticated()) {
+
+          <div class="product-actions">
+
+            <a
+              class="btn btn-primary"
+              [routerLink]="['/products', item.id, 'edit']">
+              Редагувати товар
+            </a>
+
+            <button
+              type="button"
+              class="btn btn-danger"
+              [disabled]="deleting()"
+              (click)="requestDelete()">
+              Видалити
+            </button>
+
+          </div>
+
+          @if (confirmDelete()) {
+
+            <div class="delete-confirmation">
+
+              <h3>Видалити товар?</h3>
+
+              <p>
+                Товар «{{ item.name }}» буде видалено
+                з каталогу. Цю дію неможливо скасувати.
+              </p>
+
+              @if (deleteError()) {
+                <p class="delete-error" role="alert">
+                  {{ deleteError() }}
+                </p>
+              }
+
+              <div class="confirmation-actions">
+
+                <button
+                  type="button"
+                  class="btn btn-danger"
+                  [disabled]="deleting()"
+                  (click)="deleteProduct()">
+                  {{ deleting() ? 'Видалення...' : 'Так, видалити' }}
+                </button>
+
+                <button
+                  type="button"
+                  class="btn btn-outline"
+                  [disabled]="deleting()"
+                  (click)="cancelDelete()">
+                  Скасувати
+                </button>
+
+              </div>
+
+            </div>
+
+          }
+
+        }
+
+        <a routerLink="/products" class="back-link">
+          ← Повернутися до каталогу
+        </a>
+
+      </div>
+
+    </section>
+
+    <section class="inventory-section">
+
+      <div class="inventory-heading">
+
+        <span class="eyebrow">
+          INVENTORY INFORMATION
+        </span>
+
+        <h2>Інформація про залишки</h2>
+
+        <p>
+          Актуальні показники для керування асортиментом.
+        </p>
+
+      </div>
+
+      <div class="inventory-grid">
+
+        <div class="inventory-card">
+          <span>Ціна за одиницю</span>
+          <strong>
+            {{ item.price | number:'1.0-2' }}
+          </strong>
+          <small>грн</small>
+        </div>
+
+        <div class="inventory-card">
+          <span>Кількість на складі</span>
+          <strong>{{ item.stock }}</strong>
+          <small>одиниць</small>
+        </div>
+
+        <div class="inventory-card">
+          <span>Загальна вартість залишку</span>
+          <strong>
+            {{ totalValue() | number:'1.0-2' }}
+          </strong>
+          <small>грн</small>
+        </div>
+
+      </div>
+
+    </section>
+
+  }
+
+</div>

@@ -1,0 +1,165 @@
+{
+  "products": [
+    {
+      "id": "1",
+      "name": "Hydra Glow Serum",
+      "category": "Догляд за обличчям",
+      "price": 890,
+      "stock": 18,
+      "volume": "30 мл",
+      "description": "Легка зволожувальна сироватка з гіалуроновою кислотою для щоденного догляду за шкірою.",
+      "image": "images/hydra-serum.jpg"
+    },
+    {
+      "id": "2",
+      "name": "Rose Cloud Cream",
+      "category": "Догляд за обличчям",
+      "price": 1150,
+      "stock": 12,
+      "volume": "50 мл",
+      "description": "Ніжний крем для обличчя з легкою текстурою та екстрактом троянди.",
+      "image": "images/rose-cream.jpg"
+    },
+    {
+      "id": "3",
+      "name": "Pure Balance Cleanser",
+      "category": "Догляд за обличчям",
+      "price": 590,
+      "stock": 24,
+      "volume": "150 мл",
+      "description": "Делікатний гель для щоденного очищення шкіри від забруднень та залишків макіяжу.",
+      "image": "images/cleanser.jpg"
+    },
+    {
+      "id": "4",
+      "name": "Morning Dew SPF 50",
+      "category": "Догляд за обличчям",
+      "price": 980,
+      "stock": 15,
+      "volume": "50 мл",
+      "description": "Сонцезахисний крем із легкою текстурою для щоденного використання.",
+      "image": "images/spf.jpg"
+    },
+    {
+      "id": "5",
+      "name": "Velvet Kiss Lipstick",
+      "category": "Декоративна косметика",
+      "price": 690,
+      "stock": 20,
+      "volume": "3.5 г",
+      "description": "Помада у ніжному пудрово-рожевому відтінку з оксамитовим фінішем.",
+      "image": "images/lipstick.jpg"
+    },
+    {
+      "id": "6",
+      "name": "Soft Bloom Blush",
+      "category": "Декоративна косметика",
+      "price": 790,
+      "stock": 16,
+      "volume": "6 г",
+      "description": "Рум’яна у природному рожевому відтінку для створення свіжого макіяжу.",
+      "image": "images/blush.jpg"
+    },
+    {
+      "id": "7",
+      "name": "Silk Skin Foundation",
+      "category": "Декоративна косметика",
+      "price": 1290,
+      "stock": 8,
+      "volume": "30 мл",
+      "description": "Тональна основа з легким покриттям та природним сатиновим фінішем.",
+      "image": "images/foundation.jpg"
+    },
+    {
+      "id": "8",
+      "name": "Crystal Lip Gloss",
+      "category": "Декоративна косметика",
+      "price": 490,
+      "stock": 25,
+      "volume": "5 мл",
+      "description": "Блиск для губ із делікатним сяйвом та комфортною текстурою.",
+      "image": "images/lip-gloss.jpg"
+    },
+    {
+      "id": "9",
+      "name": "Vanilla Silk Body Lotion",
+      "category": "Догляд за тілом",
+      "price": 850,
+      "stock": 14,
+      "volume": "250 мл",
+      "description": "Зволожувальний лосьйон для тіла з ніжним ванільним ароматом.",
+      "image": "images/body-lotion.jpg"
+    },
+    {
+      "id": "10",
+      "name": "Pink Sugar Scrub",
+      "category": "Догляд за тілом",
+      "price": 720,
+      "stock": 11,
+      "volume": "200 г",
+      "description": "Цукровий скраб для делікатного відлущування та догляду за шкірою тіла.",
+      "image": "images/body-scrub.jpg"
+    },
+    {
+      "id": "11",
+      "name": "Peony Shower Gel",
+      "category": "Догляд за тілом",
+      "price": 450,
+      "stock": 30,
+      "volume": "300 мл",
+      "description": "Ароматний гель для душу з квітковими нотами півонії.",
+      "image": "images/shower-gel.jpg"
+    },
+    {
+      "id": "12",
+      "name": "Cashmere Hand Cream",
+      "category": "Догляд за тілом",
+      "price": 390,
+      "stock": 6,
+      "volume": "75 мл",
+      "description": "Живильний крем для рук із м’якою текстурою та делікатним ароматом.",
+      "image": "images/hand-cream.jpg"
+    },
+    {
+      "id": "13",
+      "name": "Silk Repair Shampoo",
+      "category": "Догляд за волоссям",
+      "price": 890,
+      "stock": 19,
+      "volume": "250 мл",
+      "description": "Шампунь для очищення та догляду за сухим і пошкодженим волоссям.",
+      "image": "images/shampoo.jpg"
+    },
+    {
+      "id": "14",
+      "name": "Gloss Therapy Conditioner",
+      "category": "Догляд за волоссям",
+      "price": 950,
+      "stock": 13,
+      "volume": "250 мл",
+      "description": "Кондиціонер для м’якості, гладкості та легкого розчісування волосся.",
+      "image": "images/conditioner.jpg"
+    },
+    {
+      "id": "15",
+      "name": "Golden Drop Hair Oil",
+      "category": "Догляд за волоссям",
+      "price": 1090,
+      "stock": 0,
+      "volume": "50 мл",
+      "description": "Легка олія для догляду за кінчиками волосся та надання природного блиску.",
+      "image": "images/hair-oil.jpg"
+    },
+    {
+      "id": "16",
+      "name": "Dream Repair Hair Mask",
+      "category": "Догляд за волоссям",
+      "price": 1190,
+      "stock": 5,
+      "volume": "200 мл",
+      "description": "Маска для інтенсивного догляду за волоссям із кремовою текстурою.",
+      "image": "images/hair-mask.jpg"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}

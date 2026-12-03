@@ -1,0 +1,547 @@
+<div class="page-container">
+
+  <nav class="breadcrumb" aria-label="Навігаційний шлях">
+
+    <a routerLink="/">Головна</a>
+
+    <span>/</span>
+
+    <a routerLink="/products">Каталог</a>
+
+    <span>/</span>
+
+    <span>{{ pageTitle() }}</span>
+
+  </nav>
+
+  <section class="form-banner">
+
+    <div>
+
+      <span class="eyebrow">
+        COLLECTION MANAGEMENT
+      </span>
+
+      <h1>{{ pageTitle() }}</h1>
+
+      <p>
+        {{ isEdit()
+          ? 'Оновіть інформацію про товар у каталозі LUMÉ.'
+          : 'Доповніть колекцію новим засобом для краси та догляду.'
+        }}
+      </p>
+
+    </div>
+
+    <div class="banner-brand">
+
+      <span>BEAUTY & CARE</span>
+
+      <strong>LUMÉ.</strong>
+
+      <small>PRODUCT MANAGEMENT</small>
+
+    </div>
+
+  </section>
+
+  @if (loading()) {
+
+    <div class="state-box" role="status">
+
+      <div class="spinner"></div>
+
+      <h2>Завантаження даних</h2>
+
+      <p>Отримуємо інформацію про товар.</p>
+
+    </div>
+
+  } @else if (loadError()) {
+
+    <div class="state-box" role="alert">
+
+      <div class="state-icon">!</div>
+
+      <h2>Не вдалося завантажити товар</h2>
+
+      <p>{{ loadError() }}</p>
+
+      <a routerLink="/products" class="btn btn-primary">
+        Повернутися до каталогу
+      </a>
+
+    </div>
+
+  } @else {
+
+    <div class="form-layout">
+
+      <form
+        class="product-form"
+        [formGroup]="form"
+        (ngSubmit)="onSubmit()"
+        novalidate>
+
+        <div class="form-heading">
+
+          <span class="eyebrow">
+            01 / PRODUCT INFORMATION
+          </span>
+
+          <h2>Основна інформація</h2>
+
+          <p>
+            Заповніть поля з інформацією про товар.
+            Поля зі знаком * є обов’язковими.
+          </p>
+
+        </div>
+
+        <fieldset [disabled]="saving()">
+
+          <div class="fields-grid">
+
+            <div class="field full-width">
+
+              <label for="name">Назва товару *</label>
+
+              <input
+                id="name"
+                type="text"
+                formControlName="name"
+                placeholder="Наприклад, Hydra Glow Serum"
+                [class.invalid]="isInvalid('name')"
+                [attr.aria-invalid]="isInvalid('name')">
+
+              @if (isInvalid('name')) {
+
+                <small class="field-error">
+                  {{ getError('name') }}
+                </small>
+
+              }
+
+            </div>
+
+            <div class="field full-width">
+
+              <label for="category">Категорія *</label>
+
+              <select
+                id="category"
+                formControlName="category"
+                [class.invalid]="isInvalid('category')"
+                [attr.aria-invalid]="isInvalid('category')">
+
+                <option value="" disabled>
+                  Оберіть категорію
+                </option>
+
+                @for (category of categories; track category) {
+
+                  <option [value]="category">
+                    {{ category }}
+                  </option>
+
+                }
+
+              </select>
+
+              @if (isInvalid('category')) {
+
+                <small class="field-error">
+                  {{ getError('category') }}
+                </small>
+
+              }
+
+            </div>
+
+            <div class="field">
+
+              <label for="price">Ціна, грн *</label>
+
+              <input
+                id="price"
+                type="number"
+                min="1"
+                step="0.01"
+                formControlName="price"
+                placeholder="890"
+                [class.invalid]="isInvalid('price')"
+                [attr.aria-invalid]="isInvalid('price')">
+
+              @if (isInvalid('price')) {
+
+                <small class="field-error">
+                  {{ getError('price') }}
+                </small>
+
+              }
+
+            </div>
+
+            <div class="field">
+
+              <label for="stock">
+                Кількість на складі *
+              </label>
+
+              <input
+                id="stock"
+                type="number"
+                min="0"
+                step="1"
+                formControlName="stock"
+                placeholder="10"
+                [class.invalid]="isInvalid('stock')"
+                [attr.aria-invalid]="isInvalid('stock')">
+
+              @if (isInvalid('stock')) {
+
+                <small class="field-error">
+                  {{ getError('stock') }}
+                </small>
+
+              }
+
+            </div>
+
+            <div class="field full-width">
+
+              <label for="volume">Об’єм / вага *</label>
+
+              <input
+                id="volume"
+                type="text"
+                formControlName="volume"
+                placeholder="Наприклад, 50 мл або 200 г"
+                [class.invalid]="isInvalid('volume')"
+                [attr.aria-invalid]="isInvalid('volume')">
+
+              @if (isInvalid('volume')) {
+
+                <small class="field-error">
+                  {{ getError('volume') }}
+                </small>
+
+              }
+
+            </div>
+
+            <div class="field full-width">
+
+              <label for="description">Опис товару *</label>
+
+              <textarea
+                id="description"
+                rows="5"
+                formControlName="description"
+                placeholder="Опишіть особливості та призначення товару..."
+                [class.invalid]="isInvalid('description')"
+                [attr.aria-invalid]="isInvalid('description')">
+              </textarea>
+
+              <div class="field-bottom">
+
+                @if (isInvalid('description')) {
+
+                  <small class="field-error">
+                    {{ getError('description') }}
+                  </small>
+
+                }
+
+                <small class="character-count">
+                  {{ form.controls.description.value.length }}/500
+                </small>
+
+              </div>
+
+            </div>
+
+          </div>
+
+          <div class="form-divider"></div>
+
+          <div class="form-heading">
+
+            <span class="eyebrow">
+              02 / PRODUCT IMAGE
+            </span>
+
+            <h2>Фотографія товару</h2>
+
+            <p>
+              Вкажіть шлях до локального зображення
+              або URL фотографії.
+            </p>
+
+          </div>
+
+          <div class="field">
+
+            <label for="image">Шлях до зображення</label>
+
+            <input
+              id="image"
+              type="text"
+              formControlName="image"
+              placeholder="images/product.jpg"
+              [class.invalid]="isInvalid('image')"
+              (input)="resetImagePreview()">
+
+            @if (isInvalid('image')) {
+
+              <small class="field-error">
+                {{ getError('image') }}
+              </small>
+
+            }
+
+            <small class="field-hint">
+
+              Локальні фотографії розміщуються
+              у папці public/images.
+
+            </small>
+
+          </div>
+
+        </fieldset>
+
+        @if (saveError()) {
+
+          <div class="error-message" role="alert">
+            {{ saveError() }}
+          </div>
+
+        }
+
+        <div class="form-actions">
+
+        <button
+          type="button"
+          class="btn btn-primary"
+          [disabled]="saving()"
+          (click)="onSubmit()">
+
+            @if (saving()) {
+
+              Збереження...
+
+            } @else {
+
+              {{ isEdit()
+                ? 'Зберегти зміни'
+                : 'Додати товар'
+              }}
+
+              <span>→</span>
+
+            }
+
+          </button>
+
+          @if (!isEdit()) {
+
+            <button
+              type="button"
+              class="btn btn-outline"
+              [disabled]="saving()"
+              (click)="resetForm()">
+
+              Очистити
+
+            </button>
+
+          }
+
+          @if (!saving()) {
+
+            <a
+              class="btn btn-outline"
+              [routerLink]="cancelLink()">
+
+              Скасувати
+
+            </a>
+
+          }
+
+        </div>
+
+      </form>
+
+      <aside class="preview-column">
+
+        <div class="preview-card">
+
+          <div class="preview-heading">
+
+            <span class="eyebrow">
+              LIVE PREVIEW
+            </span>
+
+            <h2>Попередній перегляд</h2>
+
+            <p>
+              Так товар виглядатиме в каталозі.
+            </p>
+
+          </div>
+
+          <div class="preview-product">
+
+            <div class="preview-image">
+
+              <div class="image-placeholder">
+
+                <strong>LUMÉ.</strong>
+
+                <span>BEAUTY & CARE</span>
+
+              </div>
+
+              @if (form.controls.image.value && !imageFailed()) {
+
+                <img
+                  [src]="form.controls.image.value"
+                  alt="Попередній перегляд товару"
+                  (error)="handleImageError()">
+
+              }
+
+              @if (form.controls.stock.value > 0) {
+
+                <span class="preview-badge available">
+                  В наявності
+                </span>
+
+              } @else {
+
+                <span class="preview-badge unavailable">
+                  Немає в наявності
+                </span>
+
+              }
+
+            </div>
+
+            <div class="preview-content">
+
+              <span class="preview-category">
+
+                {{ form.controls.category.value || 'Категорія товару' }}
+
+              </span>
+
+              <h3>
+
+                {{ form.controls.name.value || 'Назва товару' }}
+
+              </h3>
+
+              <p>
+
+                {{ form.controls.description.value || 'Тут буде відображено опис нового товару.' }}
+
+              </p>
+
+              <div class="preview-meta">
+
+                <span>
+
+                  {{ form.controls.volume.value || 'Об’єм / вага' }}
+
+                </span>
+
+                <span>
+
+                  {{ form.controls.stock.value ?? 0 }} шт.
+
+                </span>
+
+              </div>
+
+              <strong class="preview-price">
+
+                {{ (form.controls.price.value ?? 0) | number:'1.0-2' }} грн
+
+              </strong>
+
+            </div>
+
+          </div>
+
+        </div>
+
+        <div class="tips-card">
+
+          <span class="eyebrow">
+            LUMÉ / RECOMMENDATIONS
+          </span>
+
+          <h3>Увага до деталей</h3>
+
+          <div class="tip">
+
+            <span>01</span>
+
+            <div>
+
+              <strong>Зрозуміла назва</strong>
+
+              <p>
+                Використовуйте коротку назву,
+                яка допоможе легко знайти товар.
+              </p>
+
+            </div>
+
+          </div>
+
+          <div class="tip">
+
+            <span>02</span>
+
+            <div>
+
+              <strong>Якісна фотографія</strong>
+
+              <p>
+                Обирайте вертикальні фотографії
+                з нейтральним фоном.
+              </p>
+
+            </div>
+
+          </div>
+
+          <div class="tip">
+
+            <span>03</span>
+
+            <div>
+
+              <strong>Актуальна інформація</strong>
+
+              <p>
+                Перевіряйте ціну та кількість
+                товару перед збереженням.
+              </p>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </aside>
+
+    </div>
+
+  }
+
+</div>

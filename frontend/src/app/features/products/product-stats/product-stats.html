@@ -1,0 +1,86 @@
+<section class="statistics">
+
+  <div class="statistics-heading">
+
+    <span class="eyebrow">02 / INVENTORY OVERVIEW</span>
+
+    <h2 class="section-title">
+      Статистика асортименту
+    </h2>
+
+    <p>
+      Актуальна інформація про товари та складські залишки.
+    </p>
+
+  </div>
+
+  <div class="stats-grid">
+
+    <div class="stat-card">
+      <span>Товарів у каталозі</span>
+      <strong>{{ totalProducts() }}</strong>
+      <small>Найменувань</small>
+    </div>
+
+    <div class="stat-card">
+      <span>Загальний залишок</span>
+      <strong>{{ totalStock() }}</strong>
+      <small>Одиниць товару</small>
+    </div>
+
+    <div class="stat-card">
+      <span>Вартість залишків</span>
+      <strong>
+        {{ totalValue() | number:'1.0-2' }}
+      </strong>
+      <small>Гривень</small>
+    </div>
+
+    <div class="stat-card">
+      <span>Відсутні товари</span>
+      <strong>{{ outOfStock() }}</strong>
+      <small>Немає в наявності</small>
+    </div>
+
+  </div>
+
+  <div class="chart">
+
+    <h3>Розподіл за категоріями</h3>
+
+    @for (item of categoryStats(); track item.category) {
+
+      <div class="chart-item">
+
+        <div class="chart-label">
+
+          <span>{{ item.category }}</span>
+
+          <strong>
+            {{ item.count }} шт. · {{ item.percentage }}%
+          </strong>
+
+        </div>
+
+        <div
+          class="chart-track"
+          role="progressbar"
+          [attr.aria-label]="item.category"
+          [attr.aria-valuenow]="item.percentage"
+          aria-valuemin="0"
+          aria-valuemax="100">
+
+          <div
+            class="chart-bar"
+            [style.width.%]="item.percentage">
+          </div>
+
+        </div>
+
+      </div>
+
+    }
+
+  </div>
+
+</section>

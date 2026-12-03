@@ -1,0 +1,359 @@
+<div class="page-container">
+
+  <div class="breadcrumb">
+    <a routerLink="/">Головна</a>
+    <span>/</span>
+    <span>Каталог</span>
+  </div>
+
+  <section class="catalog-banner">
+
+    <div>
+      <span class="eyebrow">THE BEAUTY COLLECTION</span>
+
+      <h1>Твоя формула краси.</h1>
+
+      <p>
+        Відкрий колекцію косметики та засобів догляду,
+        створену для твоїх щоденних ритуалів.
+      </p>
+    </div>
+
+    <div class="banner-decoration">
+      <span>BEAUTY ESSENTIALS</span>
+      <strong>LUMÉ.</strong>
+      <span>CARE FOR YOURSELF</span>
+    </div>
+
+  </section>
+
+  <section class="catalog-section">
+
+    <div class="catalog-heading">
+
+      <div>
+        <span class="eyebrow">01 / COLLECTION</span>
+        <h2 class="section-title">Каталог товарів</h2>
+      </div>
+
+      @if (service.isAuthenticated()) {
+  <a routerLink="/products/new" class="btn btn-primary">
+    + Додати товар
+  </a>
+}
+
+    </div>
+
+    <div class="filters">
+
+      <div class="categories">
+
+        <button
+          type="button"
+          [class.active]="selectedCategory() === ''"
+          [attr.aria-pressed]="selectedCategory() === ''"
+          (click)="changeCategory('')">
+          Усі товари
+        </button>
+
+        @for (category of categories; track category) {
+
+          <button
+            type="button"
+            [class.active]="selectedCategory() === category"
+            [attr.aria-pressed]="selectedCategory() === category"
+            (click)="changeCategory(category)">
+            {{ category }}
+          </button>
+
+        }
+
+      </div>
+
+      <div class="filter-controls">
+
+        <div class="search-field">
+
+          <label for="search">Пошук</label>
+
+          <input
+            id="search"
+            type="search"
+            placeholder="Назва або опис товару..."
+            [value]="searchQuery()"
+            (input)="changeSearch($any($event.target).value)">
+
+        </div>
+
+        <div class="sort-field">
+
+          <label for="sort">Сортування</label>
+
+          <select
+            id="sort"
+            [value]="sortOrder()"
+            (change)="changeSort($any($event.target).value)">
+
+            <option value="default">
+              За замовчуванням
+            </option>
+
+            <option value="price-asc">
+              Від дешевих до дорогих
+            </option>
+
+            <option value="price-desc">
+              Від дорогих до дешевих
+            </option>
+
+            <option value="name">
+              За назвою
+            </option>
+
+          </select>
+
+        </div>
+
+        <button
+          type="button"
+          class="btn btn-outline reset-button"
+          (click)="resetFilters()">
+          Скинути фільтри
+        </button>
+
+      </div>
+
+    </div>
+
+    @if (loading()) {
+
+      <div class="state-box" role="status">
+
+        <div class="spinner"></div>
+
+        <h3>Завантаження каталогу</h3>
+
+        <p>Зачекайте, отримуємо інформацію про товари.</p>
+
+      </div>
+
+    } @else if (error()) {
+
+      <div class="state-box error-state" role="alert">
+
+        <div class="state-icon">!</div>
+
+        <h3>Не вдалося завантажити товари</h3>
+
+        <p>{{ error() }}</p>
+
+        <button
+          type="button"
+          class="btn btn-primary"
+          (click)="loadProducts()">
+          Спробувати ще раз
+        </button>
+
+      </div>
+
+    } @else {
+
+      <div class="results-heading">
+
+        <p>
+          Знайдено товарів:
+          <strong>{{ filteredProducts().length }}</strong>
+        </p>
+
+        <span>
+          Сторінка {{ page() }} з {{ totalPages() }}
+        </span>
+
+      </div>
+
+      @if (filteredProducts().length === 0) {
+
+        <div class="state-box">
+
+          <div class="state-icon">✧</div>
+
+          <h3>Товарів не знайдено</h3>
+
+          <p>Спробуйте змінити параметри пошуку.</p>
+
+          <button
+            type="button"
+            class="btn btn-outline"
+            (click)="resetFilters()">
+            Очистити фільтри
+          </button>
+
+        </div>
+
+      } @else {
+
+        <div class="products-grid">
+
+          @for (product of paginatedProducts(); track product.id) {
+
+            <article class="product-card">
+
+              <a
+                class="product-image"
+                [routerLink]="['/products', product.id]">
+
+                <div class="image-placeholder">
+                  <span>LUMÉ.</span>
+                  <small>BEAUTY & CARE</small>
+                </div>
+
+                <img
+                  [src]="product.image"
+                  [alt]="product.name"
+                  loading="lazy"
+                  (error)="hideImage($event)">
+
+                @if (product.stock === 0) {
+
+                  <span class="badge unavailable">
+                    Немає в наявності
+                  </span>
+
+                } @else if (product.stock <= 6) {
+
+                  <span class="badge limited">
+                    Закінчується
+                  </span>
+
+                } @else {
+
+                  <span class="badge available">
+                    В наявності
+                  </span>
+
+                }
+
+              </a>
+
+              <div class="product-content">
+
+                <div class="product-category">
+                  {{ product.category }}
+                </div>
+
+                <a [routerLink]="['/products', product.id]">
+
+                  <h3>{{ product.name }}</h3>
+
+                </a>
+
+                <p class="product-description">
+                  {{ product.description }}
+                </p>
+
+                <div class="product-meta">
+
+                  <span>{{ product.volume }}</span>
+
+                  <span>На складі: {{ product.stock }} шт.</span>
+
+                </div>
+
+                <div class="product-bottom">
+
+                  <strong class="price">
+                    {{ product.price | number:'1.0-2' }} грн
+                  </strong>
+
+                  @if (service.isAuthenticated()) {
+  <a
+    class="edit-link"
+    [routerLink]="['/products', product.id, 'edit']"
+    [attr.aria-label]="'Редагувати ' + product.name">
+    Редагувати
+  </a>
+}
+
+                </div>
+
+                <a
+                  class="btn btn-primary details-button"
+                  [routerLink]="['/products', product.id]">
+                  Детальніше →
+                </a>
+
+              </div>
+
+            </article>
+
+          }
+
+        </div>
+
+        @if (totalPages() > 1) {
+
+          <nav class="pagination" aria-label="Пагінація каталогу">
+
+            <button
+              type="button"
+              [disabled]="page() === 1"
+              (click)="changePage(page() - 1)">
+              ←
+            </button>
+
+            @for (number of pages(); track number) {
+
+              <button
+                type="button"
+                [class.active]="page() === number"
+                [attr.aria-current]="page() === number ? 'page' : null"
+                (click)="changePage(number)">
+                {{ number }}
+              </button>
+
+            }
+
+            <button
+              type="button"
+              [disabled]="page() === totalPages()"
+              (click)="changePage(page() + 1)">
+              →
+            </button>
+
+          </nav>
+
+        }
+
+      }
+
+      @defer (on viewport) {
+
+        <app-product-stats
+          [products]="products()">
+        </app-product-stats>
+
+      } @placeholder {
+
+        <div class="stats-placeholder">
+          Статистика асортименту
+        </div>
+
+      } @loading {
+
+        <div class="stats-placeholder" role="status">
+          Завантаження статистики...
+        </div>
+
+      } @error {
+
+        <div class="stats-placeholder" role="alert">
+          Не вдалося завантажити компонент статистики.
+        </div>
+
+      }
+
+    }
+
+  </section>
+
+</div>
