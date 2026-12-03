@@ -1,4 +1,4 @@
-import { Injectable, inject, signal, computed } from '@angular/core';
+import { Injectable, inject, signal, computed, isDevMode } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable, tap } from 'rxjs';
 import { Product, ProductInput } from '../models/product';
@@ -15,7 +15,9 @@ interface AuthResponse {
 export class ProductsService {
   private readonly http = inject(HttpClient);
 
-  private readonly baseUrl = 'http://localhost:5000';
+  private readonly baseUrl = isDevMode()
+  ? 'http://localhost:5000'
+  : 'https://lume-fullstack-api.onrender.com';
   private readonly apiUrl = `${this.baseUrl}/products`;
 
   private readonly token = signal<string | null>(
